@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/CourierPrime-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/CourierPrime-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   transition: all 500ms ease;
 }
@@ -7,7 +21,7 @@ body {
   box-sizing: border-box;
   height: 100%;
   width: 100%;
-  font-family: "Courier", "Verdana";
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
   height: 100%;
   width: 100%;
   margin: 0;
@@ -232,6 +246,7 @@ select:focus,
   }
   h1 {
     font-size: 35px;
+    white-space: normal;
   }
   .title {
     font-size: 25px;
@@ -249,3 +264,42 @@ select:focus,
     display: none;
   }
 } */
+
+/* Tabs and Daily Writings */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 24px 0;
+}
+
+.tabs a[aria-current] {
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.writing-list {
+  list-style: none;
+  padding: 0;
+}
+
+.writing-list li {
+  margin-bottom: 22px;
+}
+
+.writing-date {
+  display: block;
+  color: #595959;
+  font-size: 14px;
+}
+
+.writing {
+  max-width: 65ch;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.writing p {
+  white-space: pre-line;
+}
