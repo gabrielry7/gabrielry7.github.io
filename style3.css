@@ -303,3 +303,19 @@ select:focus,
 .writing p {
   white-space: pre-line;
 }
+
+.writing figure {
+  margin: 28px 0;
+}
+
+.writing img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.writing figcaption {
+  margin-top: 8px;
+  color: #595959;
+  font-size: 14px;
+}

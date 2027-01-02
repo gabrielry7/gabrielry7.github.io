@@ -37,10 +37,33 @@
     });
     box.replaceChildren(ul);
   }
+  // A picture is one line of the text: [picture 0123456789abcdef.jpg: caption]
+  const PICTURE = /^\[picture ([0-9a-f]{16}\.jpg)(?:: ?(.*))?\][ \t]*$/;
+  function picture(name, caption) {
+    const figure = el('figure'), img = el('img');
+    img.src = 'pictures/' + name;
+    img.alt = caption || '';
+    figure.append(img);
+    if (caption) figure.append(el('figcaption', caption));
+    return figure;
+  }
+  function showBody(article, body) {
+    let lines = [];
+    function flush() {
+      if (lines.length) article.append(el('p', lines.join('\n')));
+      lines = [];
+    }
+    body.split('\n').forEach(function (line) {
+      const found = line.match(PICTURE);
+      if (found || !line.trim()) flush(); else lines.push(line);
+      if (found) article.append(picture(found[1], found[2]));
+    });
+    flush();
+  }
   function showOne(w) {
     const article = el('article', '', 'writing');
     article.append(el('h2', w.title), el('span', longDate(w.date), 'writing-date'));
-    w.body.split(/\n\s*\n/).forEach(function (p) { article.append(el('p', p)); });
+    showBody(article, w.body);
     box.replaceChildren(article, link('← All writings', '#writings'));
   }
   async function route() {
